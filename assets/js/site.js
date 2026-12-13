@@ -11,7 +11,7 @@
   var here = location.pathname.replace(/\/$/, '') || '/';
   $$('.p-nav-link,.p-menu-link').forEach(function (a) {
     var p = (a.getAttribute('href') || '').replace(/\/$/, '') || '/';
-    if (p === here) a.setAttribute('aria-current', 'page');
+    if (p === here || (p !== '/' && here.indexOf(p + '/') === 0)) a.setAttribute('aria-current', 'page');
   });
 
   /* rolling text */

@@ -184,4 +184,40 @@
       media.style.transform = '';
     });
   });
+  /* ---------- 6. horizontal gallery: pinned, scrubbed by vertical scroll (desktop, motion allowed) ---------- */
+  $$('[data-hscroll]').forEach(function (sec) {
+    var track = sec.querySelector('.p-cs-track'); if (!track) return;
+    var mq = w.matchMedia('(min-width: 992px)'), on = false, dist = 0;
+    function setup() {
+      on = FINE && !RM && mq.matches;
+      sec.classList.toggle('is-pinned', on);
+      track.style.transform = ''; sec.style.height = '';
+      if (!on) return;
+      dist = Math.max(0, track.scrollWidth - w.innerWidth + 40);
+      sec.style.height = (w.innerHeight + dist) + 'px';
+    }
+    function tick() {
+      if (on) {
+        var r = sec.getBoundingClientRect(), span = sec.offsetHeight - w.innerHeight;
+        var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+        track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+      }
+      requestAnimationFrame(tick);
+    }
+    setup(); requestAnimationFrame(tick);
+    var t; w.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setup, 150); });
+    w.addEventListener('load', setup);
+  });
+
+  /* ---------- 7. click to copy (palette swatches) ---------- */
+  $$('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var v = el.getAttribute('data-copy'), hint = d.querySelector('.p-cs-hint');
+      var done = function () {
+        el.classList.add('is-copied'); if (hint) hint.textContent = v + ' copied.';
+        setTimeout(function () { el.classList.remove('is-copied'); }, 1600);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () {}); else done();
+    });
+  });
 })();

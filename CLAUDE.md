@@ -14,6 +14,7 @@ Plain static site: HTML, CSS and vanilla JS. Smooth scroll uses Lenis 1.1.13 (MI
 ```
 index.html            Home: greeting curtain, hero + name marquee, intro, recent work, services
 work/index.html       Work: filter chips, list/grid toggle, hover preview follower
+work/southery/index.html  Southery case study: title + meta, cover, numbered chapters with sticky labels, palette + type, pinned horizontal gallery, results, next link
 about/index.html      About: statement, bio + portrait, approach 01–03, quick facts
 contact/index.html    Contact: numbered form + contact details
 404.html              Not-found page
@@ -42,6 +43,8 @@ Each page repeats the same shared blocks: the chrome (cursor, curtain, nav, menu
   - `data-scramble` decodes text from random glyphs when it scrolls into view (eyebrows, meta labels, service and field numbers). Use it only on elements with plain text and no children. Put `data-scramble-host` on a parent to replay it on hover (the service blocks do this).
   - `data-skew` leans a container with scroll speed (max 3°): work list, work grid, services.
   - `data-tilt` tilts a card's `.p-card-media` toward the pointer (work grid cards).
+  - `data-hscroll` on a `.p-cs-gallery` pins it and scrubs `.p-cs-track` sideways with vertical scroll (desktop ≥992px, fine pointer, motion allowed; it adds `.is-pinned`). Everywhere else the track is a swipeable row with scroll snap.
+  - `data-copy="#HEX"` copies the value on click (case-study palette swatches) and announces it in `.p-cs-hint`.
 - Buttons: `p-btn-circle` (primary, orange, the one main action per screen) and `p-btn-pill` (secondary, outline). Both contain `<span class="p-fill">` / `<span class="p-fill-light">` + `<span class="p-btn-label">` for the hover wipe.
 - Orange (`--color-primary`, #FF4D00) is only for actions, links, focus and the cursor. The one deliberate exception is the asterisk separators in the hero marquee (`assets/img/sign.webp`, Nisham's own mark, in its own orange).
 - The desktop cursor is Nisham's bitcoin coin (`assets/img/cursor-btc.webp`, cut to a circle from his BTC.png): 24px at rest, 44px over links and buttons, and a solid orange 96px circle with its label ("View" / "Hello") over previews. On mouse/trackpad screens (`html.p-fine`) every native cursor is hidden (`cursor: none` on everything in `motion.css`), so the coin is the only pointer; it still follows the mouse, without easing, when reduced motion is on. Touch screens keep their normal behaviour.
@@ -66,6 +69,10 @@ One IIFE that exits early on pages without `.p-page`. In order, it handles:
 
 `assets/js/fx.js` loads after it (its own IIFE, same `RM` / fine-pointer rules) and runs the contour fields, scramble, skew, tilt and the `.p-progress` reading line (first child of `.p-chrome`, `--color-text` at 50%). `motion.css` also adds a site-wide film grain (`body::after`, 5% opacity, still under reduced motion), the hover outline on marquee words and the service hover (rule draws in, title nudges).
 
+`.p-page` uses `overflow: clip` (not `hidden`) so `position: sticky` works inside pages. Keep it that way.
+
+Nav links are marked current for their sub-pages too (`/work/southery` marks Work).
+
 Rules: always respect `prefers-reduced-motion` (JS checks the `RM` flag; CSS has a reduce block in `motion.css`). Touch devices get no custom cursor, preview follower or magnetic effect (`html.p-fine` gates them). Keep keyboard parity: every hover effect has a `:focus-visible` twin.
 
 ## Contact form
@@ -82,7 +89,8 @@ There's no backend. On submit, `site.js` validates the form, then opens a `mailt
 
 ## Placeholders still to replace (all marked)
 
-- Project names "Project One…Six", services and years `20XX`, `href="#"` project links, and the grey numbered image blocks (`.p-card-inner`, `.p-preview-slide`). Nisham will supply the projects.
+- Project names "Project Two…Six", services and years `20XX`, `href="#"` project links, and the grey numbered image blocks (`.p-card-inner`, `.p-preview-slide`). Nisham will supply the projects. Project One is now Southery (links to `/work/southery` from Home and Work).
+- Southery case study (`work/southery/index.html`): the copy is a draft from facts Nisham gave, for him to edit. Marked placeholders: the cover (a typographic block in Southery green; swap for a photo inside `.p-cs-cover-inner`), the five gallery frames (Packaging, Social posts, Menu, Wall art, Website; images go inside `.p-cs-frame-inner`), and Results (real numbers only). Southery's brand colours live as `--cs-green / --cs-ivory / --cs-gold` on `.p-cs`, used only inside the case study; Cabinet Grotesk loads from Fontshare on that page only.
 
 - About page: all lorem ipsum (statement, bio, "How I work" steps) and the "OPEN TO / Lorem ipsum" fact. Nisham will write the About copy himself.
 - Work page heading ("Selected work, lorem ipsum…").
