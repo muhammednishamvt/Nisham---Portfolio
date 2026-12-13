@@ -178,3 +178,25 @@ html.p-js.p-fine,html.p-js.p-fine *,html.p-js.p-fine *::before,html.p-js.p-fine 
 .p-hero-media .p-lens-img{position:absolute;inset:0;filter:none;clip-path:circle(0px at 50% 50%);will-change:clip-path}
 .p-lens-ring{position:absolute;left:0;top:0;z-index:1;width:calc(var(--lr,0) * 2px);height:calc(var(--lr,0) * 2px);border:1px solid rgb(244 241 234 / .55);border-radius:50%;pointer-events:none;opacity:0;transform:translate(calc(var(--lx,0) * 1px - 50%),calc(var(--ly,0) * 1px - 50%));transition:opacity .4s}
 .p-hero-media.is-lens .p-lens-ring{opacity:1}
+/* ---- fly through the N (home hero intro) ---- */
+.p-zoom{position:relative}
+.p-zoom-sticky{position:relative}
+.p-zoom-cover{display:none}
+html.p-js .p-zoom.is-on{height:calc(100vh + var(--zoom-dist,140vh))}
+html.p-js .p-zoom.is-on .p-zoom-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+html.p-js .p-zoom.is-on .p-hero{min-height:0;height:100%}
+html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
+.p-zoom-photo{position:absolute;inset:0;transform-origin:50% 45%;will-change:transform}
+.p-zoom-photo .p-cover-img{object-position:50% 35%}
+.p-zoom-svg{position:absolute;inset:0;display:block}
+.p-zoom-fill{fill:var(--color-bg)}
+.p-zoom-stroke{stroke:var(--color-primary);stroke-width:1.5}
+.p-zoom-ui{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 40px 40px;transition:opacity .5s}
+.p-zoom-who{margin:0;color:var(--color-text);font-family:var(--font-display);font-size:var(--type-h4);font-weight:500;line-height:1.15}
+.p-zoom-who span{color:var(--color-text-muted);font-family:var(--font-body);font-size:var(--type-small);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.p-zoom-hint{display:flex;align-items:center;gap:12px;margin:0;color:var(--color-text-muted);font-size:var(--type-small);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.p-zoom-line{position:relative;display:block;width:1px;height:48px;overflow:hidden;background:var(--color-border)}
+.p-zoom-line::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--color-text);animation:p-zoom-line 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes p-zoom-line{to{top:100%}}
+@media (max-width:767px){.p-zoom-ui{padding:0 20px 28px}}
+@media (prefers-reduced-motion:reduce){html.p-js .p-zoom .p-zoom-cover{display:none!important}.p-zoom-line::after{animation:none}}

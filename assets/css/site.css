@@ -185,3 +185,5 @@ h1, h2, h3, p { overflow-wrap: break-word; }
   .p-preview { display: none; }
   .p-preview.p-preview-portrait { width: 168px; height: 224px; }
 }
+/* clip, not hidden: same look, but keeps position:sticky working inside pages */
+.p-page{overflow:hidden;overflow:clip}
