@@ -187,7 +187,7 @@ html.p-js .p-zoom.is-on .p-zoom-sticky{position:sticky;top:0;height:100vh;height
 html.p-js .p-zoom.is-on .p-hero{min-height:0;height:100%}
 html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
 .p-zoom-photo{position:absolute;inset:0;transform-origin:50% 45%;will-change:transform}
-.p-zoom-photo .p-cover-img{object-position:50% 35%}
+.p-zoom-photo .p-cover-img{object-position:50% 35%;filter:blur(7px) saturate(.9);transform:scale(1.06)}
 .p-zoom-svg{position:absolute;inset:0;display:block}
 .p-zoom-fill{fill:var(--color-bg)}
 .p-zoom-stroke{stroke:var(--color-primary);stroke-width:1.5}
