@@ -295,4 +295,14 @@
       if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () {}); else done();
     });
   });
+  /* ---------- 10. rotating lines (case-study voice) ---------- */
+  $$('[data-rotate]').forEach(function (el) {
+    var items = $$('span', el); if (items.length < 2 || RM) return;
+    el.setAttribute('data-rotating', ''); var i = 0, t = 0; items[0].classList.add('is-on');
+    function next() { items[i].classList.remove('is-on'); i = (i + 1) % items.length; items[i].classList.add('is-on'); }
+    function start() { if (!t) t = setInterval(next, 2600); }
+    function stop() { clearInterval(t); t = 0; }
+    new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(el);
+    el.addEventListener('pointerenter', stop); el.addEventListener('pointerleave', start);
+  });
 })();
