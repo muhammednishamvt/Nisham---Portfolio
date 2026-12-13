@@ -184,4 +184,44 @@
       media.style.transform = '';
     });
   });
+  /* ---------- 8. hero focus lens ---------- */
+  $$('[data-lens]').forEach(function (host) {
+    var img = host.querySelector('.p-lens-img'), ring = host.querySelector('.p-lens-ring');
+    if (!img) return;
+    var R = function () { return w.innerWidth <= 767 ? 78 : w.innerWidth <= 991 ? 96 : 120; };
+    var tx = 0, ty = 0, x = 0, y = 0, r = 0, wantR = 0, held = false, raf = 0, hideT = 0, placed = false;
+    function point(cx, cy) {
+      var rc = host.getBoundingClientRect();
+      tx = cx - rc.left; ty = cy - rc.top;
+      if (!placed) { x = tx; y = ty; placed = true; }
+      wantR = held ? Math.hypot(rc.width, rc.height) : R();
+      host.classList.add('is-lens'); kick();
+    }
+    function off() { wantR = 0; held = false; host.classList.remove('is-lens'); kick(); }
+    function frame() {
+      raf = 0;
+      var k = RM ? 1 : 0.2, kr = RM ? 1 : 0.12;
+      x = lerp(x, tx, k); y = lerp(y, ty, k); r = lerp(r, wantR, kr);
+      if (Math.abs(r - wantR) < 0.3) r = wantR;
+      var hr = host.getBoundingClientRect(), ir = img.getBoundingClientRect();
+      var s = img.offsetWidth / (ir.width || 1);
+      var lx = (hr.left + x - ir.left) * s, ly = (hr.top + y - ir.top) * s;
+      img.style.clipPath = 'circle(' + (r * s).toFixed(1) + 'px at ' + lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px)';
+      if (ring) { ring.style.setProperty('--lx', x.toFixed(1)); ring.style.setProperty('--ly', y.toFixed(1)); ring.style.setProperty('--lr', held ? 0 : r.toFixed(1)); }
+      if (r === 0 && wantR === 0) { placed = false; return; }
+      if (Math.abs(x - tx) > 0.2 || Math.abs(y - ty) > 0.2 || r !== wantR || host.classList.contains('is-lens')) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    if (FINE) {
+      host.addEventListener('pointermove', function (e) { point(e.clientX, e.clientY); });
+      host.addEventListener('pointerleave', off);
+      host.addEventListener('pointerdown', function (e) { held = true; point(e.clientX, e.clientY); });
+      w.addEventListener('pointerup', function () { if (held) { held = false; wantR = host.classList.contains('is-lens') ? R() : 0; kick(); } });
+      w.addEventListener('scroll', function () { if (host.classList.contains('is-lens')) kick(); }, { passive: true });
+    } else {
+      host.addEventListener('touchstart', function (e) { clearTimeout(hideT); var t = e.touches[0]; point(t.clientX, t.clientY); }, { passive: true });
+      host.addEventListener('touchmove', function (e) { var t = e.touches[0]; point(t.clientX, t.clientY); }, { passive: true });
+      host.addEventListener('touchend', function () { clearTimeout(hideT); hideT = setTimeout(off, 700); }, { passive: true });
+    }
+  });
 })();

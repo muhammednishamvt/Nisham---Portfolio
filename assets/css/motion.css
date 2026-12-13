@@ -174,3 +174,7 @@ body::after{animation:none}
 .p-marquee{overflow:visible;overflow-x:clip;overflow-y:visible}
 /* the bitcoin coin is the only pointer on mouse/trackpad screens: hide every native cursor (arrow, hand, text I-beam, resize…) */
 html.p-js.p-fine,html.p-js.p-fine *,html.p-js.p-fine *::before,html.p-js.p-fine *::after{cursor:none!important}
+/* hero focus lens: a sharp copy of the photo, clipped to a circle that follows the pointer or finger */
+.p-hero-media .p-lens-img{position:absolute;inset:0;filter:none;clip-path:circle(0px at 50% 50%);will-change:clip-path}
+.p-lens-ring{position:absolute;left:0;top:0;z-index:1;width:calc(var(--lr,0) * 2px);height:calc(var(--lr,0) * 2px);border:1px solid rgb(244 241 234 / .55);border-radius:50%;pointer-events:none;opacity:0;transform:translate(calc(var(--lx,0) * 1px - 50%),calc(var(--ly,0) * 1px - 50%));transition:opacity .4s}
+.p-hero-media.is-lens .p-lens-ring{opacity:1}
