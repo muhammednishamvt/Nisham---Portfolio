@@ -185,5 +185,92 @@ h1, h2, h3, p { overflow-wrap: break-word; }
   .p-preview { display: none; }
   .p-preview.p-preview-portrait { width: 168px; height: 224px; }
 }
-/* clip, not hidden: same look, but keeps position:sticky working inside pages */
+
+/* ---------- case study (work/southery) ---------- */
+/* Southery's own brand colours, used only as content inside the case study */
+.p-cs{--cs-green:#132721;--cs-ivory:#FDF7E3;--cs-gold:#F7E39C}
+.p-cs-head .p-eyebrow{max-width:none}
+.p-cs-title{margin:0 0 var(--space-7);color:var(--color-text);font-family:var(--font-display);font-size:clamp(72px,16vw,248px);font-weight:500;line-height:.9;letter-spacing:-.04em}
+.p-cs-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-8);align-items:start}
+.p-cs-meta{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6) var(--space-5);margin:0}
+.p-cs-meta dd{margin:0}
+.p-cs-meta>div:nth-child(2){grid-column:1/-1}
+.p-cs-link{color:var(--color-primary);text-decoration:none}
+.p-cs-link:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}
+/* cover */
+.p-cs-cover{position:relative;height:min(88vh,820px);overflow:hidden}
+.p-cs-cover-inner{position:absolute;inset:-8% 0;background:var(--cs-green)}
+.p-cs-cover-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--space-4)}
+.p-cs-cover-word{color:var(--cs-ivory);font-family:"Cabinet Grotesk",var(--font-display);font-size:clamp(64px,13vw,200px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.p-cs-cover-sub{color:var(--cs-gold);font-family:"Cabinet Grotesk",var(--font-body);font-size:var(--type-small);font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+.p-cs-tag{position:absolute;right:var(--space-5);bottom:calc(8% + var(--space-5));margin:0;padding:6px 12px;border:1px dashed var(--cs-ivory);border-radius:var(--radius-pill);color:var(--cs-ivory);font-size:var(--type-small);opacity:.7}
+/* chapter rows: label sticks while the text scrolls */
+.p-cs-row{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-8);padding:var(--space-8) 0;border-top:1px solid var(--color-border)}
+.p-cs-row:first-child{border-top:0;padding-top:0}
+.p-cs-side{position:sticky;top:120px;align-self:start}
+.p-cs-num{margin:0 0 var(--space-3);color:var(--color-text-muted);font-size:var(--type-small);font-weight:500;letter-spacing:.08em}
+.p-cs-label{margin:0;color:var(--color-text);font-family:var(--font-display);font-size:var(--type-h3);font-weight:500;line-height:1.1}
+.p-cs-main>*+*{margin-top:var(--space-6)}
+.p-cs-pills{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:0;padding:0;list-style:none}
+.p-cs-pills li{padding:10px 18px;border:1px solid var(--color-border);border-radius:var(--radius-pill);color:var(--color-text);font-size:var(--type-small);font-weight:500;transition:border-color .3s,background-color .3s}
+.p-cs-pills li:hover{border-color:var(--color-text)}
+/* palette: the hovered or focused swatch widens */
+.p-cs-palette{display:flex;height:clamp(220px,32vw,380px)}
+.p-cs-swatch{display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;min-width:0;padding:var(--space-5);border:0;border-radius:0;font:inherit;text-align:left;transition:flex-grow .7s cubic-bezier(.16,1,.3,1)}
+.p-cs-swatch:hover,.p-cs-swatch:focus-visible{flex-grow:2.4}
+.p-cs-swatch:focus-visible{outline:2px solid var(--color-primary);outline-offset:-2px}
+.p-cs-sw-green{background:var(--cs-green);color:var(--cs-ivory)}
+.p-cs-sw-ivory{background:var(--cs-ivory);color:var(--cs-green)}
+.p-cs-sw-gold{background:var(--cs-gold);color:var(--cs-green)}
+.p-cs-sw-name{font-family:"Cabinet Grotesk",var(--font-body);font-size:var(--type-body);font-weight:700;white-space:nowrap}
+.p-cs-sw-hex{font-size:var(--type-small);font-weight:500;letter-spacing:.06em;opacity:.8}
+.p-cs-swatch.is-copied .p-cs-sw-hex::after{content:" · Copied"}
+.p-cs-hint{margin-top:var(--space-3)!important;color:var(--color-text-muted);font-size:var(--type-small)}
+.p-cs-type{display:flex;gap:var(--space-7);align-items:center;padding:var(--space-6);border:1px solid var(--color-border)}
+.p-cs-type-aa{color:var(--color-text);font-family:"Cabinet Grotesk",var(--font-display);font-size:clamp(88px,12vw,168px);font-weight:700;line-height:.8}
+.p-cs-type-name{margin:0 0 var(--space-3);color:var(--color-text);font-family:"Cabinet Grotesk",var(--font-display);font-size:var(--type-h3);font-weight:500}
+.p-cs-type-set{margin:0;color:var(--color-text-muted);font-family:"Cabinet Grotesk",var(--font-body);font-size:var(--type-body);line-height:1.5;letter-spacing:.04em}
+/* horizontal gallery: pinned and scrubbed by scroll on desktop, swipeable elsewhere */
+.p-cs-gallery{position:relative;padding:var(--space-9) 0}
+.p-cs-gallery-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:var(--space-7)}
+.p-cs-track{display:flex;gap:var(--space-5);padding:0 40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.p-cs-track::-webkit-scrollbar{display:none}
+.p-cs-frame{flex:none;width:min(62vw,720px);margin:0;scroll-snap-align:start}
+.p-cs-frame-tall{width:min(34vw,420px)}
+.p-cs-frame-inner{position:relative;display:flex;aspect-ratio:4/3;justify-content:center;align-items:center;overflow:hidden;background:var(--color-surface-2)}
+.p-cs-frame-tall .p-cs-frame-inner{aspect-ratio:3/4}
+.p-cs-frame figcaption{margin-top:var(--space-3)}
+.p-cs-gallery.is-pinned .p-cs-gallery-sticky{position:sticky;top:0;display:flex;height:100vh;flex-direction:column;justify-content:center;overflow:hidden}
+.p-cs-gallery.is-pinned .p-cs-track{overflow:visible;scroll-snap-type:none;will-change:transform}
+.p-cs-gallery.is-pinned .p-cs-frame-inner{max-height:62vh}
+.p-cs-gallery.is-pinned .p-cs-frame{width:auto}
+.p-cs-gallery.is-pinned .p-cs-frame-inner{height:62vh;aspect-ratio:4/3}
+.p-cs-gallery.is-pinned .p-cs-frame-tall .p-cs-frame-inner{aspect-ratio:3/4}
+.p-cs-gallery.is-pinned{padding:0}
+.p-cs-todo{padding:var(--space-6);border:1px dashed var(--color-border)}
+/* next project */
+.p-cs-next{padding:var(--space-9) 0;border-top:1px solid var(--color-border)}
+.p-cs-next-link{display:grid;grid-template-columns:1fr auto;align-items:end;color:var(--color-text);text-decoration:none}
+.p-cs-next-link .p-meta-label{grid-column:1/-1}
+.p-cs-next-title{font-family:var(--font-display);font-size:clamp(56px,10vw,160px);font-weight:500;line-height:1;letter-spacing:-.03em}
+.p-cs-next-arrow{color:var(--color-primary);font-family:var(--font-display);font-size:clamp(48px,8vw,128px);line-height:1;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.p-cs-next-link:hover .p-cs-next-arrow,.p-cs-next-link:focus-visible .p-cs-next-arrow{transform:translateX(16px)}
+.p-cs-next-link:focus-visible{outline:2px solid var(--color-primary);outline-offset:8px}
+@media (max-width:991px){
+.p-cs-intro{grid-template-columns:1fr}
+.p-cs-row{grid-template-columns:1fr;gap:var(--space-5)}
+.p-cs-side{position:static}
+.p-cs-frame{width:78vw}.p-cs-frame-tall{width:52vw}
+}
+@media (max-width:767px){
+.p-cs-track{padding:0 20px}
+.p-cs-palette{flex-direction:column;height:auto}
+.p-cs-swatch{min-height:110px}
+.p-cs-swatch:hover,.p-cs-swatch:focus-visible{flex-grow:1}
+.p-cs-type{flex-direction:column;align-items:flex-start;gap:var(--space-5)}
+.p-cs-meta{grid-template-columns:1fr}
+.p-cs-tag{right:var(--space-3);bottom:calc(8% + var(--space-3))}
+}
+@media (prefers-reduced-motion:reduce){.p-cs-swatch,.p-cs-next-arrow{transition:none}}
+/* clip, not hidden: same look, but keeps position:sticky working inside pages (case-study labels, pinned gallery) */
 .p-page{overflow:hidden;overflow:clip}
