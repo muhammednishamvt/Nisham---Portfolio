@@ -201,6 +201,6 @@ html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-
 @media (max-width:767px){.p-zoom-ui{padding:0 20px 28px}}
 @media (prefers-reduced-motion:reduce){html.p-js .p-zoom .p-zoom-cover{display:none!important}.p-zoom-line::after{animation:none}}
 /* marquee separator: an extruded asterisk, white faces, orange depth; a hover on its word turns it 60deg (lands on itself) */
-.p-marquee-sep .p-star{display:inline-block;width:auto;height:1.18em;margin:-.3em .06em;vertical-align:middle;position:relative;top:-.04em;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.p-marquee-sep .p-star{display:inline-block;width:auto;height:1.18em;margin:-.3em .34em;vertical-align:middle;position:relative;top:-.04em;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 html.p-fine .p-marquee-item:hover .p-star{transform:rotate(60deg)}
 @media (prefers-reduced-motion:reduce){.p-marquee-sep .p-star{transition:none}html.p-fine .p-marquee-item:hover .p-star{transform:none}}
