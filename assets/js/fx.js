@@ -224,37 +224,67 @@
       host.addEventListener('touchend', function () { clearTimeout(hideT); hideT = setTimeout(off, 700); }, { passive: true });
     }
   });
-  /* ---------- 9. fly through the N (home hero intro) ---------- */
+  /* ---------- 9. fly through the N, then the photo floats into its place in the hero ---------- */
   (function () {
     var z = d.querySelector('[data-zoom]'); if (!z || RM) return;
     var svg = z.querySelector('.p-zoom-svg'), ns = $$('.p-zoom-n', z), photo = z.querySelector('.p-zoom-photo');
     var cover = z.querySelector('.p-zoom-cover'), ui = z.querySelector('.p-zoom-ui');
-    if (!svg || !ns.length) return;
+    var media = z.querySelector('.p-hero-media'), role = z.querySelector('.p-hero-role'), mq = z.querySelector('.p-marquee');
+    if (!svg || !ns.length || !photo || !media) return;
     z.classList.add('is-on');
+    var scrim = d.createElement('span'); scrim.className = 'p-zoom-scrim'; photo.appendChild(scrim);
     var NW = 986, NH = 1097, FX = 493, FY = 560, vw = 0, vh = 0, s0 = 1, s1 = 1, last = -1;
+    var Z = 0.56, F0 = 0.58, F1 = 0.93;   /* zoom ends at Z; the float runs F0..F1; handover after */
     function size() {
       vw = w.innerWidth; vh = w.innerHeight;
       s0 = Math.min(0.13 * vh / NH, 0.155 * vw / NW);  /* small N at rest: about the size of the cursor ring */
       s1 = Math.hypot(vw, vh) / 120;  /* big enough that the N's window covers the screen */
       last = -1;
     }
-    var ease = function (t) { return t * t * t; };
+    var cub = function (t) { return t * t * t; };
+    var io = function (t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; };  /* ease-in-out quart */
+    var cl = function (v) { return Math.min(1, Math.max(0, v)); };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+    function clearIn() {
+      if (role) { role.style.opacity = ''; role.style.transform = ''; }
+      if (mq) { mq.style.opacity = ''; mq.style.transform = ''; }
+    }
     function tick() {
       var span = z.offsetHeight - vh, top = -z.getBoundingClientRect().top;
-      var p = span > 0 ? Math.min(1, Math.max(0, top / span)) : 1;
+      var p = span > 0 ? cl(top / span) : 1;
       if (p !== last) {
         last = p;
-        var zp = Math.min(1, p / 0.85), sc = s0 * Math.pow(s1 / s0, ease(zp));
+        var zp = cl(p / Z), sc = s0 * Math.pow(s1 / s0, cub(zp));
         var t = 'translate(' + (vw / 2).toFixed(1) + ' ' + (vh / 2).toFixed(1) + ') scale(' + sc.toFixed(4) + ') translate(' + (-FX) + ' ' + (-FY) + ')';
         ns.forEach(function (n) { n.setAttribute('transform', t); });
-        if (photo) photo.style.transform = 'scale(' + (1.35 - 0.35 * zp).toFixed(4) + ')';
+        svg.style.opacity = zp < 1 ? 1 : 0;
         if (ui) ui.style.opacity = Math.max(0, 1 - p * 8).toFixed(3);
-        cover.style.opacity = p < 0.86 ? 1 : Math.max(0, 1 - (p - 0.86) / 0.1).toFixed(3);
-        cover.style.visibility = p >= 0.99 ? 'hidden' : '';
+        var fp = cl((p - F0) / (F1 - F0)), e = io(fp);
+        if (fp <= 0) {
+          photo.style.cssText = 'transform:scale(' + (1.35 - 0.35 * zp).toFixed(4) + ')';
+          scrim.style.opacity = 0;
+        } else {
+          /* float: the full-screen photo glides and shrinks into the hero's photo frame */
+          var cr = cover.getBoundingClientRect(), mr = media.getBoundingClientRect();
+          var L = lerp(0, mr.left - cr.left, e), T = lerp(0, mr.top - cr.top, e);
+          var W = lerp(cr.width, mr.width, e), H = lerp(cr.height, mr.height, e);
+          var lift = Math.sin(Math.PI * fp);  /* a slight lift mid-flight, gone on landing */
+          photo.style.cssText = 'inset:auto;left:' + L.toFixed(1) + 'px;top:' + T.toFixed(1) + 'px;width:' + W.toFixed(1) + 'px;height:' + H.toFixed(1) +
+            'px;transform:translate3d(0,' + (-14 * lift).toFixed(1) + 'px,0) scale(' + (1 + 0.025 * lift).toFixed(4) + ')';
+          scrim.style.opacity = e.toFixed(3);
+        }
+        /* the left column and the marquee arrive as the photo moves away */
+        var inE = io(cl((p - F0 - 0.08) / (F1 - F0 - 0.04)));
+        if (p < 1) {
+          if (role) { role.style.opacity = inE.toFixed(3); role.style.transform = 'translate3d(' + (-56 * (1 - inE)).toFixed(1) + 'px,0,0)'; }
+          if (mq) { mq.style.opacity = inE.toFixed(3); mq.style.transform = 'translate3d(0,' + (48 * (1 - inE)).toFixed(1) + 'px,0)'; }
+        } else clearIn();
+        cover.style.opacity = p < F1 ? 1 : Math.max(0, 1 - (p - F1) / 0.05).toFixed(3);
+        cover.style.visibility = p >= F1 + 0.05 ? 'hidden' : '';
       }
       requestAnimationFrame(tick);
     }
-    z.style.setProperty('--zoom-dist', '140vh');
+    z.style.setProperty('--zoom-dist', '200vh');
     size(); requestAnimationFrame(tick);
     w.addEventListener('resize', size);
   })();
