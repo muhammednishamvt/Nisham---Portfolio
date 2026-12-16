@@ -184,6 +184,66 @@
       media.style.transform = '';
     });
   });
+  /* ---------- 10. touch layer: what hover does on a mouse, scroll position does on a phone ----------
+     The element nearest the middle of the screen gets .is-focus (work rows, services, cards, dishes, next link):
+     same lean, rule and dim as hover. Marquee: the word crossing the centre outlines and its star turns.
+     Cards tilt with their position in the viewport. Services replay their number scramble on focus. */
+  if (!FINE && !RM) (function () {
+    h.classList.add('p-touch');
+    var groups = [
+      { items: $$('.p-work-row'), parent: '.p-work-list' },
+      { items: $$('.p-service') },
+      { items: $$('.p-card') },
+      { items: $$('.p-cs-dish') },
+      { items: $$('.p-cs-next-link') }
+    ];
+    var mqItems = $$('[data-marquee] .p-marquee-item'), mqCur = null;
+    var tilts = $$('[data-tilt]').map(function (el) { return el.querySelector('.p-card-media') || el; });
+    var vh = w.innerHeight, vw = w.innerWidth;
+    w.addEventListener('resize', function () { vh = w.innerHeight; vw = w.innerWidth; });
+    function pick(items) {
+      var best = null, bd = Infinity;
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        var c = (r.top + r.bottom) / 2, dd = Math.abs(c - vh * 0.5);
+        if (dd < bd && dd < Math.max(r.height * 0.75, vh * 0.22)) { bd = dd; best = el; }
+      });
+      return best;
+    }
+    groups.forEach(function (g) { g.cur = null; });
+    function frame() {
+      groups.forEach(function (g) {
+        if (!g.items.length) return;
+        var b = pick(g.items);
+        if (b !== g.cur) {
+          if (g.cur) g.cur.classList.remove('is-focus');
+          if (b) {
+            b.classList.add('is-focus');
+            var sc = b.matches('[data-scramble-host]') ? b.querySelector('[data-scramble]') : null;
+            if (sc) scramble(sc);
+          }
+          if (g.parent) { var par = (b || g.cur || g.items[0]).closest(g.parent); if (par) par.classList.toggle('has-focus', !!b); }
+          g.cur = b;
+        }
+      });
+      if (mqItems.length) {
+        var best = null, bd = Infinity, cx = vw / 2;
+        mqItems.forEach(function (el) {
+          var r = el.getBoundingClientRect(); var dd = Math.abs((r.left + r.right) / 2 - cx);
+          if (dd < bd) { bd = dd; best = el; }
+        });
+        if (best !== mqCur) { if (mqCur) mqCur.classList.remove('is-focus'); if (best) best.classList.add('is-focus'); mqCur = best; }
+      }
+      tilts.forEach(function (m) {
+        var r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        var o = ((r.top + r.bottom) / 2 - vh / 2) / vh;  /* -0.5 .. 0.5 */
+        m.style.transform = 'perspective(900px) rotateX(' + (o * 10).toFixed(2) + 'deg)';
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
   /* ---------- 8. hero focus lens ---------- */
   $$('[data-lens]').forEach(function (host) {
     var img = host.querySelector('.p-lens-img'), ring = host.querySelector('.p-lens-ring');
@@ -294,7 +354,7 @@
     var track = sec.querySelector('.p-cs-track'); if (!track) return;
     var mq = w.matchMedia('(min-width: 992px)'), on = false, dist = 0;
     function setup() {
-      on = FINE && !RM && mq.matches;
+      on = !RM && (FINE ? mq.matches : true);
       sec.classList.toggle('is-pinned', on);
       track.style.transform = ''; sec.style.height = '';
       if (!on) return;

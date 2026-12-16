@@ -347,3 +347,4 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .p-cs-cover-mark{top:13%}
 .p-cs-logo-swash .p-cs-logo-ground{background:var(--cs-ivory)}
 .p-cs-dish figcaption{flex-direction:column;gap:2px}
+@media (max-width:767px){.p-cs-gallery.is-pinned .p-cs-frame-wide .p-cs-frame-inner{width:84vw;height:auto;aspect-ratio:16/9}.p-cs-gallery.is-pinned .p-cs-track{gap:var(--space-4)}}

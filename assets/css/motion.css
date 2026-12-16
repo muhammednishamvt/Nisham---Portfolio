@@ -208,3 +208,20 @@ html.p-fine .p-marquee-item:hover .p-star{transform:rotate(60deg)}
 .p-zoom-photo{overflow:hidden}
 .p-zoom-photo .p-cover-img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-position:50% 40%}
 .p-zoom-scrim{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(to bottom,rgb(14 13 11 / .55) 0%,rgb(14 13 11 / 0) 24%,rgb(14 13 11 / 0) 52%,rgb(14 13 11 / .92) 100%)}
+/* touch layer (html.p-touch, set by fx.js when there is no hover and motion is allowed): scroll focus mirrors hover */
+html.p-touch .p-work-list.has-focus .p-work-row:not(.is-focus){opacity:.35}
+html.p-touch .p-work-row.is-focus .p-work-title{transform:translateX(-12px)}
+html.p-touch .p-work-row.is-focus .p-work-meta,html.p-touch .p-work-row.is-focus .p-work-cols{transform:translateX(12px)}
+html.p-touch .p-service.is-focus::before{transform:scaleX(1)}
+html.p-touch .p-service.is-focus .p-service-title{transform:translateX(8px)}
+html.p-touch .p-card.is-focus .p-card-inner{transform:scale(1.05)}
+html.p-touch .p-card.is-focus .p-card-title{color:var(--p-primary)}
+html.p-touch .p-cs-dish.is-focus .p-cs-dish-inner .p-cover-img{transform:scale(1.04)}
+html.p-touch .p-cs-next-link.is-focus .p-cs-next-arrow{transform:translateX(16px)}
+html.p-touch .p-marquee-item{transition:color .45s var(--p-ease)}
+html.p-touch .p-marquee-item.is-focus{color:transparent;-webkit-text-stroke:1px var(--color-text)}
+html.p-touch .p-marquee-item.is-focus .p-star{transform:rotate(60deg)}
+html.p-touch [data-tilt] .p-card-media{transition:transform .3s ease-out}
+html.p-touch [data-magnetic],html.p-touch .p-menu-btn,html.p-touch .p-chip{transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+html.p-touch [data-magnetic]:active,html.p-touch .p-menu-btn:active,html.p-touch .p-chip:active{transform:scale(.93);transition-duration:.12s}
+html.p-touch .p-hero-id:active .p-avatar{transform:scale(1.08) rotate(-4deg)}

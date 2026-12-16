@@ -45,7 +45,7 @@ Each page repeats the same shared blocks: the chrome (cursor, curtain, nav, menu
   - `data-scramble` decodes text from random glyphs when it scrolls into view (eyebrows, meta labels, service and field numbers). Use it only on elements with plain text and no children. Put `data-scramble-host` on a parent to replay it on hover (the service blocks do this).
   - `data-skew` leans a container with scroll speed (max 3°): work list, work grid, services.
   - `data-tilt` tilts a card's `.p-card-media` toward the pointer (work grid cards).
-  - `data-hscroll` on a `.p-cs-gallery` pins it and scrubs `.p-cs-track` sideways with vertical scroll (desktop ≥992px, fine pointer, motion allowed; it adds `.is-pinned`). Everywhere else the track is a swipeable row with scroll snap.
+  - `data-hscroll` on a `.p-cs-gallery` pins it and scrubs `.p-cs-track` sideways with vertical scroll (motion allowed: ≥992px with a mouse, any width on touch; it adds `.is-pinned`). Otherwise the track is a swipeable row with scroll snap.
   - `data-copy="#HEX"` copies the value on click (case-study palette swatches) and announces it in `.p-cs-hint`.
 - Buttons: `p-btn-circle` (primary, orange, the one main action per screen) and `p-btn-pill` (secondary, outline). Both contain `<span class="p-fill">` / `<span class="p-fill-light">` + `<span class="p-btn-label">` for the hover wipe.
 - Orange (`--color-primary`, #FF4D00) is only for actions, links, focus and the cursor. The one deliberate exception is the hero marquee separator: `assets/img/mark-star.svg`, an extruded six-arm asterisk drawn as minimal line art in SVG (transparent faces, 1.5px orange outline matching the N intro's stroke via non-scaling-stroke, white depth faces; a mask keeps the inner crossings clean), 1.18em tall with .34em space either side; hovering its word turns it 60° so it lands on itself. It replaced the orange asterisk (`sign.webp`) and a glass-cube experiment, from a reference shape Nisham chose with its black parts in his orange.
@@ -69,13 +69,13 @@ One IIFE that exits early on pages without `.p-page`. In order, it handles:
 11. The contact form, which opens the visitor's mail app (see below).
 12. The Kochi clock.
 
-`assets/js/fx.js` loads after it (its own IIFE, same `RM` / fine-pointer rules) and runs the contour fields, scramble, skew, tilt and the `.p-progress` reading line (first child of `.p-chrome`, `--color-text` at 50%). `motion.css` also adds a site-wide film grain (`body::after`, 5% opacity, still under reduced motion), the hover outline on marquee words and the service hover (rule draws in, title nudges).
+`assets/js/fx.js` loads after it (its own IIFE, same `RM` / fine-pointer rules) and runs the contour fields, scramble, skew, tilt, the touch layer and the `.p-progress` reading line (first child of `.p-chrome`, `--color-text` at 50%). `motion.css` also adds a site-wide film grain (`body::after`, 5% opacity, still under reduced motion), the hover outline on marquee words and the service hover (rule draws in, title nudges).
 
 `.p-page` uses `overflow: clip` (not `hidden`) so `position: sticky` works inside pages. Keep it that way.
 
 Nav links are marked current for their sub-pages too (`/work/southery` marks Work).
 
-Rules: always respect `prefers-reduced-motion` (JS checks the `RM` flag; CSS has a reduce block in `motion.css`). Touch devices get no custom cursor, preview follower or magnetic effect (`html.p-fine` gates them). Keep keyboard parity: every hover effect has a `:focus-visible` twin.
+Rules: always respect `prefers-reduced-motion` (JS checks the `RM` flag; CSS has a reduce block in `motion.css`). Touch devices get no custom cursor, preview follower or magnetic lean (`html.p-fine` gates them); instead fx.js adds `html.p-touch` (no hover, motion allowed) and a touch layer: the work row, service, card, dish or next link nearest the screen's middle gets `.is-focus`, styled like its hover (dim others, lean, rule draws in, zoom; services replay their number scramble); the marquee word crossing the centre outlines and its star turns; `data-tilt` cards tilt with their position as you scroll; buttons, chips and the avatar spring on press. The `data-hscroll` gallery pins on touch screens too (phones: frames 84vw wide). The hero contour field stays hidden on phones by Nisham's earlier choice. Keep keyboard parity: every hover effect has a `:focus-visible` twin.
 
 ## Contact form
 
