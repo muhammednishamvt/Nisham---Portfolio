@@ -205,8 +205,8 @@ html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-
 .p-cube-rot{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-32deg);animation:p-cube 18s linear infinite}
 @keyframes p-cube{from{transform:rotateX(-24deg) rotateY(-32deg)}to{transform:rotateX(-24deg) rotateY(328deg)}}
 .p-cube-f{position:absolute;left:50%;top:50%;width:.62em;height:.62em;margin:-.31em 0 0 -.31em;box-sizing:border-box;border:.016em solid #ffd8c2;border-radius:.1em;
-  background:linear-gradient(135deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 38%,rgba(255,255,255,0) 60%,rgba(255,120,60,.08) 100%);
-  box-shadow:0 0 .012em #ff8a4c,0 0 .05em #ff4d00,0 0 .14em rgba(255,77,0,.55),inset 0 0 .012em #ff8a4c,inset 0 0 .07em rgba(255,77,0,.45);
+  background:linear-gradient(160deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.14) 30%,rgba(255,236,226,.10) 70%,rgba(255,170,130,.16) 100%);-webkit-backdrop-filter:blur(.05em) saturate(1.6);backdrop-filter:blur(.05em) saturate(1.6);
+  box-shadow:0 0 .012em #ff8a4c,0 0 .05em #ff4d00,0 0 .14em rgba(255,77,0,.55),inset 0 0 .012em #ff8a4c,inset 0 0 .07em rgba(255,77,0,.45),inset 0 .02em .03em rgba(255,255,255,.35);
   animation:p-cube-glow 3.2s ease-in-out infinite alternate}
 @keyframes p-cube-glow{from{filter:brightness(.92)}to{filter:brightness(1.18)}}
 .p-cube-fr{transform:translateZ(.4em)}
@@ -215,7 +215,7 @@ html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-
 .p-cube-lt{transform:rotateY(-90deg) translateZ(.4em)}
 .p-cube-tp{transform:rotateX(90deg) translateZ(.4em)}
 .p-cube-bt{transform:rotateX(-90deg) translateZ(.4em)}
-.p-cube-tp,.p-cube-bt{background:linear-gradient(135deg,rgba(255,170,120,.28),rgba(255,77,0,.14) 55%,rgba(255,77,0,.24))}
+.p-cube-tp,.p-cube-bt{background:linear-gradient(160deg,rgba(255,200,170,.42),rgba(255,120,60,.26) 55%,rgba(255,77,0,.34))}
 .p-cube-tp::before,.p-cube-tp::after,.p-cube-bt::before,.p-cube-bt::after{content:"";position:absolute;border:.008em solid #ffc6a6;border-radius:.07em;box-shadow:0 0 .03em #ff4d00,inset 0 0 .03em rgba(255,77,0,.6)}
 .p-cube-tp::before,.p-cube-bt::before{inset:13%}
 .p-cube-tp::after,.p-cube-bt::after{inset:28%;border-radius:.045em}
