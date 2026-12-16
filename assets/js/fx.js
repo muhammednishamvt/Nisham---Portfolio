@@ -234,7 +234,7 @@
     var NW = 986, NH = 1097, FX = 493, FY = 560, vw = 0, vh = 0, s0 = 1, s1 = 1, last = -1;
     function size() {
       vw = w.innerWidth; vh = w.innerHeight;
-      s0 = Math.min(0.62 * vh / NH, 0.74 * vw / NW);
+      s0 = Math.min(0.13 * vh / NH, 0.155 * vw / NW);  /* small N at rest: about the size of the cursor ring */
       s1 = Math.hypot(vw, vh) / 120;  /* big enough that the N's window covers the screen */
       last = -1;
     }
