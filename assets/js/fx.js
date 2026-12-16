@@ -198,6 +198,7 @@
       { items: $$('.p-cs-next-link') }
     ];
     var mqItems = $$('[data-marquee] .p-marquee-item'), mqCur = null;
+    var stars = $$('[data-marquee] .p-star');
     var tilts = $$('[data-tilt]').map(function (el) { return el.querySelector('.p-card-media') || el; });
     var vh = w.innerHeight, vw = w.innerWidth;
     w.addEventListener('resize', function () { vh = w.innerHeight; vw = w.innerWidth; });
@@ -234,6 +235,7 @@
         });
         if (best !== mqCur) { if (mqCur) mqCur.classList.remove('is-focus'); if (best) best.classList.add('is-focus'); mqCur = best; }
       }
+      if (stars.length) { var rot = 'rotate(' + ((w.scrollY * 0.3) % 360).toFixed(1) + 'deg)'; stars.forEach(function (st) { st.style.transform = rot; }); }
       tilts.forEach(function (m) {
         var r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
         var o = ((r.top + r.bottom) / 2 - vh / 2) / vh;  /* -0.5 .. 0.5 */

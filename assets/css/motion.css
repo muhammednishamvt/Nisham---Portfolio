@@ -170,7 +170,6 @@ body::after{animation:none}
 /* marquee separator mark */
 .p-marquee-sep img{display:inline-block;height:2.4em;width:auto;vertical-align:middle;position:relative;top:-.12em;margin-block:-.9em}
 /* phone: the hero under the photo is solid background, no contour field */
-@media (max-width:767px){.p-hero .p-field-canvas{display:none}}
 .p-marquee{overflow:visible;overflow-x:clip;overflow-y:visible}
 /* the bitcoin coin is the only pointer on mouse/trackpad screens: hide every native cursor (arrow, hand, text I-beam, resize…) */
 html.p-js.p-fine,html.p-js.p-fine *,html.p-js.p-fine *::before,html.p-js.p-fine *::after{cursor:none!important}
@@ -220,7 +219,7 @@ html.p-touch .p-cs-dish.is-focus .p-cs-dish-inner .p-cover-img{transform:scale(1
 html.p-touch .p-cs-next-link.is-focus .p-cs-next-arrow{transform:translateX(16px)}
 html.p-touch .p-marquee-item{transition:color .45s var(--p-ease)}
 html.p-touch .p-marquee-item.is-focus{color:transparent;-webkit-text-stroke:1px var(--color-text)}
-html.p-touch .p-marquee-item.is-focus .p-star{transform:rotate(60deg)}
+html.p-touch .p-marquee-sep .p-star{transition:none;will-change:transform}
 html.p-touch [data-tilt] .p-card-media{transition:transform .3s ease-out}
 html.p-touch [data-magnetic],html.p-touch .p-menu-btn,html.p-touch .p-chip{transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
 html.p-touch [data-magnetic]:active,html.p-touch .p-menu-btn:active,html.p-touch .p-chip:active{transform:scale(.93);transition-duration:.12s}
