@@ -200,23 +200,7 @@ html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-
 @keyframes p-zoom-line{to{top:100%}}
 @media (max-width:767px){.p-zoom-ui{padding:0 20px 28px}}
 @media (prefers-reduced-motion:reduce){html.p-js .p-zoom .p-zoom-cover{display:none!important}.p-zoom-line::after{animation:none}}
-/* marquee separator: a glass cube; clear panels, orange rims that glow like a laser line */
-.p-cube{position:relative;display:inline-block;width:1.6em;height:1.6em;margin:-.22em .04em;vertical-align:middle;top:-.04em;perspective:6em;-webkit-text-stroke:0;--glow:1}
-.p-cube-rot{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-32deg);animation:p-cube 18s linear infinite}
-@keyframes p-cube{from{transform:rotateX(-24deg) rotateY(-32deg)}to{transform:rotateX(-24deg) rotateY(328deg)}}
-.p-cube-f{position:absolute;left:50%;top:50%;width:.62em;height:.62em;margin:-.31em 0 0 -.31em;box-sizing:border-box;border:.016em solid #ffd8c2;border-radius:.1em;
-  background:linear-gradient(160deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.14) 30%,rgba(255,236,226,.10) 70%,rgba(255,170,130,.16) 100%);-webkit-backdrop-filter:blur(.05em) saturate(1.6);backdrop-filter:blur(.05em) saturate(1.6);
-  box-shadow:0 0 .012em #ff8a4c,0 0 .05em #ff4d00,0 0 .14em rgba(255,77,0,.55),inset 0 0 .012em #ff8a4c,inset 0 0 .07em rgba(255,77,0,.45),inset 0 .02em .03em rgba(255,255,255,.35);
-  animation:p-cube-glow 3.2s ease-in-out infinite alternate}
-@keyframes p-cube-glow{from{filter:brightness(.92)}to{filter:brightness(1.18)}}
-.p-cube-fr{transform:translateZ(.4em)}
-.p-cube-bk{transform:rotateY(180deg) translateZ(.4em)}
-.p-cube-rt{transform:rotateY(90deg) translateZ(.4em)}
-.p-cube-lt{transform:rotateY(-90deg) translateZ(.4em)}
-.p-cube-tp{transform:rotateX(90deg) translateZ(.4em)}
-.p-cube-bt{transform:rotateX(-90deg) translateZ(.4em)}
-.p-cube-tp,.p-cube-bt{background:linear-gradient(160deg,rgba(255,200,170,.42),rgba(255,120,60,.26) 55%,rgba(255,77,0,.34))}
-.p-cube-tp::before,.p-cube-tp::after,.p-cube-bt::before,.p-cube-bt::after{content:"";position:absolute;border:.008em solid #ffc6a6;border-radius:.07em;box-shadow:0 0 .03em #ff4d00,inset 0 0 .03em rgba(255,77,0,.6)}
-.p-cube-tp::before,.p-cube-bt::before{inset:13%}
-.p-cube-tp::after,.p-cube-bt::after{inset:28%;border-radius:.045em}
-@media (prefers-reduced-motion:reduce){.p-cube-rot,.p-cube-f{animation:none}}
+/* marquee separator: an extruded asterisk, white faces, orange depth; a hover on its word turns it 60deg (lands on itself) */
+.p-marquee-sep .p-star{display:inline-block;width:auto;height:1.18em;margin:-.3em .06em;vertical-align:middle;position:relative;top:-.04em;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+html.p-fine .p-marquee-item:hover .p-star{transform:rotate(60deg)}
+@media (prefers-reduced-motion:reduce){.p-marquee-sep .p-star{transition:none}html.p-fine .p-marquee-item:hover .p-star{transform:none}}
