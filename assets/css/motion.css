@@ -200,19 +200,23 @@ html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-
 @keyframes p-zoom-line{to{top:100%}}
 @media (max-width:767px){.p-zoom-ui{padding:0 20px 28px}}
 @media (prefers-reduced-motion:reduce){html.p-js .p-zoom .p-zoom-cover{display:none!important}.p-zoom-line::after{animation:none}}
-/* marquee separator: a small glass cube, side panels iridescent, top and bottom plates in the brand orange */
-.p-cube{position:relative;display:inline-block;width:1.25em;height:1.25em;margin:0 .02em;vertical-align:middle;top:-.06em;font-size:1em;perspective:5em;-webkit-text-stroke:0}
-.p-cube-rot{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-32deg);animation:p-cube 16s linear infinite}
+/* marquee separator: a glass cube; clear panels, orange rims that glow like a laser line */
+.p-cube{position:relative;display:inline-block;width:1.6em;height:1.6em;margin:-.22em .04em;vertical-align:middle;top:-.04em;perspective:6em;-webkit-text-stroke:0;--glow:1}
+.p-cube-rot{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-32deg);animation:p-cube 18s linear infinite}
 @keyframes p-cube{from{transform:rotateX(-24deg) rotateY(-32deg)}to{transform:rotateX(-24deg) rotateY(328deg)}}
-.p-cube-f{position:absolute;opacity:.92;left:50%;top:50%;width:.5em;height:.5em;margin:-.25em 0 0 -.25em;box-sizing:border-box;border:.026em solid transparent;border-radius:.085em;background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 72%,rgba(255,255,255,.08)) padding-box,linear-gradient(#0d0f14,#0d0f14) padding-box,conic-gradient(from 210deg,#ff4d00,#ffc9a3,#9db8ff,#d7a6ff,#fff,#7ef0c8,#ff4d00) border-box}
-.p-cube-fr{transform:translateZ(.33em)}
-.p-cube-bk{transform:rotateY(180deg) translateZ(.33em)}
-.p-cube-rt{transform:rotateY(90deg) translateZ(.33em)}
-.p-cube-lt{transform:rotateY(-90deg) translateZ(.33em)}
-.p-cube-tp{transform:rotateX(90deg) translateZ(.33em)}
-.p-cube-bt{transform:rotateX(-90deg) translateZ(.33em)}
-.p-cube-tp,.p-cube-bt{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.32),rgba(255,255,255,0) 55%) padding-box,linear-gradient(#ff4d00,#ff4d00) padding-box,conic-gradient(from 210deg,#ffd9bf,#fff,#ff8a4c,#ffc9a3,#fff,#ffd9bf) border-box}
-.p-cube-tp::before,.p-cube-tp::after,.p-cube-bt::before,.p-cube-bt::after{content:"";position:absolute;border:.012em solid rgba(255,226,204,.85);border-radius:.06em}
-.p-cube-tp::before,.p-cube-bt::before{inset:12%}
-.p-cube-tp::after,.p-cube-bt::after{inset:27%;border-radius:.04em}
-@media (prefers-reduced-motion:reduce){.p-cube-rot{animation:none}}
+.p-cube-f{position:absolute;left:50%;top:50%;width:.62em;height:.62em;margin:-.31em 0 0 -.31em;box-sizing:border-box;border:.016em solid #ffd8c2;border-radius:.1em;
+  background:linear-gradient(135deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 38%,rgba(255,255,255,0) 60%,rgba(255,120,60,.08) 100%);
+  box-shadow:0 0 .012em #ff8a4c,0 0 .05em #ff4d00,0 0 .14em rgba(255,77,0,.55),inset 0 0 .012em #ff8a4c,inset 0 0 .07em rgba(255,77,0,.45);
+  animation:p-cube-glow 3.2s ease-in-out infinite alternate}
+@keyframes p-cube-glow{from{filter:brightness(.92)}to{filter:brightness(1.18)}}
+.p-cube-fr{transform:translateZ(.4em)}
+.p-cube-bk{transform:rotateY(180deg) translateZ(.4em)}
+.p-cube-rt{transform:rotateY(90deg) translateZ(.4em)}
+.p-cube-lt{transform:rotateY(-90deg) translateZ(.4em)}
+.p-cube-tp{transform:rotateX(90deg) translateZ(.4em)}
+.p-cube-bt{transform:rotateX(-90deg) translateZ(.4em)}
+.p-cube-tp,.p-cube-bt{background:linear-gradient(135deg,rgba(255,170,120,.28),rgba(255,77,0,.14) 55%,rgba(255,77,0,.24))}
+.p-cube-tp::before,.p-cube-tp::after,.p-cube-bt::before,.p-cube-bt::after{content:"";position:absolute;border:.008em solid #ffc6a6;border-radius:.07em;box-shadow:0 0 .03em #ff4d00,inset 0 0 .03em rgba(255,77,0,.6)}
+.p-cube-tp::before,.p-cube-bt::before{inset:13%}
+.p-cube-tp::after,.p-cube-bt::after{inset:28%;border-radius:.045em}
+@media (prefers-reduced-motion:reduce){.p-cube-rot,.p-cube-f{animation:none}}
