@@ -199,9 +199,11 @@ html.p-js .p-zoom.is-on .p-zoom-cover{display:block;position:absolute;inset:0;z-
 @keyframes p-zoom-line{to{top:100%}}
 @media (max-width:767px){.p-zoom-ui{padding:0 20px 28px}}
 @media (prefers-reduced-motion:reduce){html.p-js .p-zoom .p-zoom-cover{display:none!important}.p-zoom-line::after{animation:none}}
-/* marquee separator: Nisham's burst mark, solid orange; turns one full circle, rests, turns back, on its own */
-.p-marquee-sep .p-star{display:inline-block;width:auto;height:1.18em;margin:-.3em .4em;vertical-align:middle;position:relative;top:-.04em;animation:p-mark-turn 7s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes p-mark-turn{0%,8%{transform:rotate(0)}42%,58%{transform:rotate(360deg)}92%,100%{transform:rotate(0)}}
+/* marquee separator: Nisham's burst mark (inline path #p-mark), solid orange; makes a half turn, rests, turns back, on its own.
+   When its word outlines (hover, or centre of the screen on touch) it becomes a 1px line drawing too, same timing */
+.p-marquee-sep .p-star{display:inline-block;width:auto;height:1.18em;aspect-ratio:273/328;margin:-.3em .4em;vertical-align:middle;position:relative;top:-.04em;overflow:visible;fill:var(--color-primary);stroke:none;stroke-width:1px;transition:fill .45s var(--p-ease);animation:p-mark-turn 6s cubic-bezier(.65,0,.35,1) infinite}
+html.p-fine .p-marquee-item:hover .p-star,html.p-touch .p-marquee-item.is-focus .p-star{fill:transparent;stroke:var(--color-primary)}
+@keyframes p-mark-turn{0%,8%{transform:rotate(0)}42%,58%{transform:rotate(180deg)}92%,100%{transform:rotate(0)}}
 /* room below the strip so the mark's corners clear the screen edge mid-turn */
 .p-marquee{padding-bottom:calc(var(--type-display) * .14)}
 @media (prefers-reduced-motion:reduce){.p-marquee-sep .p-star{animation:none}}
