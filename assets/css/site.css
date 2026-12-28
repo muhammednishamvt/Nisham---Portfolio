@@ -180,7 +180,6 @@ h1, h2, h3, p { overflow-wrap: break-word; }
   .p-footer { padding-top: 96px; }
   .p-footer-top { flex-direction: column; align-items: flex-start; }
   .p-footer-pills { padding-bottom: 72px; }
-  .p-footer-note { flex-basis: 100%; padding-top: 8px; text-align: left; }
   .p-meta-group { grid-column-gap: 32px; }
   .p-field { grid-template-columns: 1fr; grid-row-gap: 8px; padding: 32px 0px; }
   .p-section-head { flex-direction: column; align-items: flex-start; }
@@ -350,3 +349,6 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .p-cs-logo-swash .p-cs-logo-ground{background:var(--cs-ivory)}
 .p-cs-dish figcaption{flex-direction:column;gap:2px}
 @media (max-width:767px){.p-cs-gallery.is-pinned .p-cs-frame-wide .p-cs-frame-inner{width:84vw;height:auto;aspect-ratio:16/9}.p-cs-gallery.is-pinned .p-cs-track{gap:var(--space-4)}}
+
+/* footer payments note: drops under the pills, left-aligned, on tablets and phones */
+@media (max-width:991px){.p-footer-note{flex-basis:100%;padding-top:8px;text-align:left}}
