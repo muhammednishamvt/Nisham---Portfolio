@@ -240,6 +240,27 @@
     if (done) { done.hidden = false; done.focus(); }
   });
 
+  /* footer pay button: copies the wallet address and opens the visitor's wallet app.
+     Paste the public RECEIVING address between the quotes (never a seed phrase or private key).
+     While it is empty the button only says the address is coming soon. */
+  var WALLET = { scheme: 'bitcoin', address: '' };
+  $$('[data-wallet]').forEach(function (btn) {
+    var label = btn.querySelector('.p-btn-label'), text = label.textContent, timer;
+    function say(msg) {
+      label.style.minWidth = label.offsetWidth + 'px';
+      label.textContent = msg; clearTimeout(timer);
+      timer = setTimeout(function () { label.textContent = text; label.style.minWidth = ''; }, 2600);
+    }
+    btn.addEventListener('click', function () {
+      var a = WALLET.address;
+      if (!a) { say('Wallet address coming soon'); return; }
+      var open = function () { w.location.href = WALLET.scheme + ':' + a; };
+      var short = a.slice(0, 6) + '\u2026' + a.slice(-6);
+      if (navigator.clipboard) navigator.clipboard.writeText(a).then(function () { say('Address copied: ' + short); open(); }, function () { say(a); open(); });
+      else { say(a); open(); }
+    });
+  });
+
   /* live Kochi clock */
   var ck = $$('[data-clock]');
   function tick() {
