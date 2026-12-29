@@ -102,8 +102,10 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .p-footer-top { display: flex; padding-bottom: var(--space-7); justify-content: space-between; align-items: flex-end; grid-column-gap: 48px; grid-row-gap: 48px; border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: var(--color-border); }
 .p-footer-title { max-width: 14ch; margin: 0px; color: var(--color-text); font-family: var(--font-display); font-size: var(--type-h1); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; }
 .p-footer-pills { display: flex; padding-top: var(--space-6); padding-bottom: 120px; flex-wrap: wrap; grid-column-gap: 16px; grid-row-gap: 16px; }
-.p-btn-pay { margin: 0px; padding-right: 32px; padding-left: 32px; text-align: center; }
-.p-btn-pay .p-btn-label { flex: 1 1 auto; }
+.p-btn-pay { margin: 0px; text-align: center; }
+.p-btn-pay .p-btn-label { display: grid; overflow: hidden; }
+.p-pay-a, .p-pay-b { grid-area: 1 / 1; white-space: nowrap; }
+.p-pay-b { transform: translateY(120%); }
 .p-footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; grid-column-gap: 32px; grid-row-gap: 32px; }
 .p-meta-group { display: flex; grid-column-gap: 48px; }
 .p-meta-label { margin: 0px 0px 12px 0px; color: var(--color-text-muted); font-family: var(--font-body); font-size: var(--type-small); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -350,6 +352,3 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .p-cs-logo-swash .p-cs-logo-ground{background:var(--cs-ivory)}
 .p-cs-dish figcaption{flex-direction:column;gap:2px}
 @media (max-width:767px){.p-cs-gallery.is-pinned .p-cs-frame-wide .p-cs-frame-inner{width:84vw;height:auto;aspect-ratio:16/9}.p-cs-gallery.is-pinned .p-cs-track{gap:var(--space-4)}}
-
-/* footer pay button: the long label wraps inside the pill on phones */
-@media (max-width:767px){.p-btn-pay{max-width:100%;padding:18px 32px}.p-btn-pay .p-btn-label{text-wrap:balance}}

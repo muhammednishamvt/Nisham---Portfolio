@@ -227,3 +227,13 @@ html.p-touch [data-tilt] .p-card-media{transition:transform .3s ease-out}
 html.p-touch [data-magnetic],html.p-touch .p-menu-btn,html.p-touch .p-chip{transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
 html.p-touch [data-magnetic]:active,html.p-touch .p-menu-btn:active,html.p-touch .p-chip:active{transform:scale(.93);transition-duration:.12s}
 html.p-touch .p-hero-id:active .p-avatar{transform:scale(1.08) rotate(-4deg)}
+
+/* footer pay button: "International Payments" rolls up to "Cryptocurrency Accepted" on hover and focus; touch screens alternate the two */
+.p-pay-a,.p-pay-b{transition:transform .5s var(--p-ease)}
+html.p-fine .p-btn-pay:hover .p-pay-a,.p-btn-pay:focus-visible .p-pay-a{transform:translateY(-120%)}
+html.p-fine .p-btn-pay:hover .p-pay-b,.p-btn-pay:focus-visible .p-pay-b{transform:none}
+html.p-touch .p-pay-a{animation:p-pay-a 7s var(--p-ease) infinite}
+html.p-touch .p-pay-b{animation:p-pay-b 7s var(--p-ease) infinite}
+@keyframes p-pay-a{0%,44%{transform:none}50%{transform:translateY(-120%)}50.01%,94%{transform:translateY(120%)}100%{transform:none}}
+@keyframes p-pay-b{0%,44%{transform:translateY(120%)}50%,94%{transform:none}100%{transform:translateY(-120%)}}
+@media (prefers-reduced-motion:reduce){.p-pay-a,.p-pay-b{transition:none}}
